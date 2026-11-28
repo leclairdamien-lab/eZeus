@@ -31,7 +31,8 @@ c) Lance le jeu une fois : le fichier "tiktok_mod.txt" est cree
    F5 = monstre au hasard
    F6 = dieu au hasard
    F7 = armee ennemie (16 soldats)
-   F8 = surprise (monstre, dieu ou armee)
+   F8 = surprise (monstre, dieu, armee ou bandits)
+   F12 = bandits (citoyens mecontents qui sortent des maisons)
 
    F9  = baisser le son du jeu
    F10 = monter le son du jeu
@@ -71,3 +72,9 @@ c) IMPORTANT : pendant le live, la fenetre du jeu doit etre la fenetre
   pavillon du heros qui peut le tuer.
 - Les soldats ennemis marchent sur ton palais : garde une armee.
 - Le mod ne fait rien dans l'editeur de cartes.
+
+---------------------------------------------------------------------
+5. VITESSE ET SON DANS LE MENU
+---------------------------------------------------------------------
+Pendant une partie, appuie sur Echap : le menu contient maintenant
+"Vitesse : ..." et "Son : ...". Clique dessus pour changer.

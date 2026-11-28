@@ -1867,6 +1867,9 @@ bool eGameWidget::keyPressEvent(const eKeyPressEvent& e) {
                 w->closeGame();
             };
             menu->initialize(resumeAct, saveAct, loadAct, exitAct);
+            menu->addSpeedAndVolume([this]() { return speedId(); },
+                                    [this](const int id) { setSpeedId(id); },
+                                    maxSpeedId());
             addWidget(menu);
             menu->align(eAlignment::center);
             w->execDialog(menu);

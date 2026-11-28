@@ -37,6 +37,13 @@ namespace eTikTokSpawner {
     bool spawnMonster(eGameBoard& board, const eCityId cid);
     bool spawnGod(eGameBoard& board, const eCityId cid);
     bool spawnSoldiers(eGameBoard& board, const eCityId cid);
+    bool spawnBandits(eGameBoard& board, const eCityId cid);
+
+    // Volume (0-100) et coupure du son, pour le menu du jeu
+    int volume();
+    bool muted();
+    void setVolume(const int v);
+    void setMuted(const bool m);
 }
 
 #endif // ETIKTOKSPAWNER_H

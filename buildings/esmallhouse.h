@@ -19,6 +19,9 @@ public:
 
     void nextMonth() override;
 
+    // Mod TikTok : fait sortir un citoyen mecontent (bandit) de la maison.
+    void spawnBandit() { spawnDisgruntled(); }
+
     int water() const { return mWater; }
     int hygiene() const { return mHygiene; }
 

@@ -116,6 +116,14 @@ public:
     bool tileVisible(eTile* const tile) const;
     eCityId viewedCity() const;
 
+    // Mod : vitesse du jeu reglable depuis le menu
+    int speedId() const { return mSpeedId; }
+    int maxSpeedId() const { return sMaxSpeedId; }
+    void setSpeedId(const int id) {
+        mSpeedId = std::clamp(id, 0, sMaxSpeedId);
+        mSpeed = sSpeeds[mSpeedId];
+    }
+
     void showBuyCity(const eCityId cid);
     void hideBuyCity();
 

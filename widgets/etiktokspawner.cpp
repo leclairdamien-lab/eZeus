@@ -25,6 +25,7 @@
 #include "engine/eeventdata.h"
 #include "engine/etile.h"
 #include "buildings/ebuilding.h"
+#include "buildings/esmallhouse.h"
 #include "characters/gods/egod.h"
 #include "characters/monsters/emonster.h"
 #include "characters/actions/egodattackaction.h"
@@ -43,6 +44,8 @@ struct eTikTokConfig {
     SDL_Scancode fGodKey = SDL_SCANCODE_F6;
     SDL_Scancode fSoldiersKey = SDL_SCANCODE_F7;
     SDL_Scancode fRandomKey = SDL_SCANCODE_F8;
+    SDL_Scancode fBanditsKey = SDL_SCANCODE_F12;
+    int fBanditsCount = 5;
 
     SDL_Scancode fVolumeDownKey = SDL_SCANCODE_F9;
     SDL_Scancode fVolumeUpKey = SDL_SCANCODE_F10;
@@ -160,6 +163,7 @@ void writeDefaultConfig(const std::string& path) {
          "touche_dieu = F6\n"
          "touche_soldats = F7\n"
          "touche_aleatoire = F8\n"
+         "touche_bandits = F12\n"
          "\n"
          "# Volume du jeu (musique + bruitages)\n"
          "touche_son_moins = F9\n"
@@ -170,6 +174,9 @@ void writeDefaultConfig(const std::string& path) {
          "\n"
          "# Nombre de soldats ennemis a chaque cadeau\n"
          "nombre_soldats = 16\n"
+         "\n"
+         "# Nombre de bandits (citoyens mecontents) a chaque cadeau\n"
+         "nombre_bandits = 5\n"
          "\n"
          "# Monstres possibles (enleve ceux que tu ne veux pas) :\n"
          "monstres = sanglier, cerbere, chimere, cyclope, dragon, echidna, "
@@ -270,6 +277,15 @@ void eTikTokSpawner::loadConfig() {
     gConfig.fRandomKey = parseKey(values["touche_aleatoire"],
                                   gConfig.fRandomKey);
 
+    gConfig.fBanditsKey = parseKey(values["touche_bandits"],
+                                   gConfig.fBanditsKey);
+    const auto nb = trim(values["nombre_bandits"]);
+    if(!nb.empty()) {
+        try {
+            gConfig.fBanditsCount = std::clamp(std::stoi(nb), 1, 50);
+        } catch(...) {}
+    }
+
     gConfig.fVolumeDownKey = parseKey(values["touche_son_moins"],
                                       gConfig.fVolumeDownKey);
     gConfig.fVolumeUpKey = parseKey(values["touche_son_plus"],
@@ -360,11 +376,16 @@ bool eTikTokSpawner::handleKey(const SDL_Scancode key,
         board.waitUntilFinished();
         spawnSoldiers(board, cid);
         return true;
+    } else if(key == gConfig.fBanditsKey) {
+        board.waitUntilFinished();
+        spawnBandits(board, cid);
+        return true;
     } else if(key == gConfig.fRandomKey) {
         board.waitUntilFinished();
-        switch(eRand::rand() % 3) {
+        switch(eRand::rand() % 4) {
         case 0: spawnMonster(board, cid); break;
         case 1: spawnGod(board, cid); break;
+        case 2: spawnBandits(board, cid); break;
         default: spawnSoldiers(board, cid); break;
         }
         return true;
@@ -523,4 +544,47 @@ bool eTikTokSpawner::spawnSoldiers(eGameBoard& board, const eCityId cid) {
     h->initializeLandInvasion(tile, infantry, cavalry, archers);
     eMusic::playRandomBattleMusic();
     return true;
+}
+
+bool eTikTokSpawner::spawnBandits(eGameBoard& board, const eCityId cid) {
+    loadConfig();
+    const auto bs = board.buildings(cid, eBuildingType::commonHouse);
+    std::vector<eSmallHouse*> houses;
+    for(const auto b : bs) {
+        const auto h = dynamic_cast<eSmallHouse*>(b);
+        if(!h) continue;
+        if(h->people() <= 0) continue;
+        houses.push_back(h);
+    }
+    if(houses.empty()) {
+        printf("[TikTok mod] Aucune maison habitee pour les bandits\n");
+        return false;
+    }
+    eRand::randomShuffle(houses);
+    const int n = std::min<int>(gConfig.fBanditsCount, houses.size());
+    for(int i = 0; i < n; i++) {
+        houses[i]->spawnBandit();
+    }
+    return true;
+}
+
+int eTikTokSpawner::volume() {
+    loadConfig();
+    return gConfig.fVolume;
+}
+
+bool eTikTokSpawner::muted() {
+    return gMuted;
+}
+
+void eTikTokSpawner::setVolume(const int v) {
+    loadConfig();
+    gConfig.fVolume = std::clamp(v, 0, 100);
+    gMuted = false;
+    applyVolume();
+}
+
+void eTikTokSpawner::setMuted(const bool m) {
+    gMuted = m;
+    applyVolume();
 }
