@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -45,3 +48,12 @@ jobs:
         with:
           name: eZeus-TikTok-Windows
           path: out
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path out/* -DestinationPath eZeus-TikTok-Windows.zip -Force
+          $tag = "build-${{ github.run_number }}"
+          gh release create $tag eZeus-TikTok-Windows.zip --repo ${{ github.repository }} --target ${{ github.sha }} --title "eZeus TikTok mod $tag" --notes "Build automatique du mod TikTok"
