@@ -1,4 +1,6 @@
 #include "emainwindow.h"
+#include "widgets/etiktokspawner.h"
+#include "engine/egameboard.h"
 
 #include "widgets/emainmenu.h"
 #include "widgets/esettingsmenu.h"
@@ -644,7 +646,15 @@ int eMainWindow::exec() {
                     mCtrlPressed++;
                 }
                 const eKeyPressEvent ke(x, y, shift, ctrl, buttons, k);
-                if(mWidget) mWidget->keyPress(ke);
+                // Mod TikTok : touches globales (quel que soit le dernier
+                // bouton clique) pour monstres / dieux / soldats et volume.
+                bool tiktok = eTikTokSpawner::handleVolumeKey(k);
+                if(!tiktok && mGW && mWidget == mGW && mBoard &&
+                   !mBoard->editorMode()) {
+                    tiktok = eTikTokSpawner::handleKey(k, *mBoard,
+                                                       mGW->viewedCity());
+                }
+                if(!tiktok && mWidget) mWidget->keyPress(ke);
             } else if(e.type == SDL_KEYUP) {
                 const auto k = e.key.keysym.scancode;
                 if(k == SDL_Scancode::SDL_SCANCODE_LSHIFT ||

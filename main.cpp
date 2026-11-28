@@ -8,6 +8,7 @@
 #include <filesystem>
 
 #include "emainwindow.h"
+#include "widgets/etiktokspawner.h"
 #include "textures/egametextures.h"
 
 #include "egamedir.h"
@@ -39,6 +40,8 @@ bool init() {
                Mix_GetError());
         return false;
     }
+    // Mod TikTok : applique le volume choisi dans tiktok_mod.txt
+    eTikTokSpawner::handleVolumeKey(SDL_SCANCODE_UNKNOWN);
 
     if(TTF_Init()) {
         printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n",

@@ -1,6 +1,7 @@
 #include "etiktokspawner.h"
 
 #include <SDL2/SDL_keyboard.h>
+#include <SDL2/SDL_mixer.h>
 
 #include <algorithm>
 #include <cctype>
@@ -42,6 +43,11 @@ struct eTikTokConfig {
     SDL_Scancode fGodKey = SDL_SCANCODE_F6;
     SDL_Scancode fSoldiersKey = SDL_SCANCODE_F7;
     SDL_Scancode fRandomKey = SDL_SCANCODE_F8;
+
+    SDL_Scancode fVolumeDownKey = SDL_SCANCODE_F9;
+    SDL_Scancode fVolumeUpKey = SDL_SCANCODE_F10;
+    SDL_Scancode fMuteKey = SDL_SCANCODE_F11;
+    int fVolume = 100; // en pourcent
 
     int fSoldiersCount = 16;
 
@@ -155,6 +161,13 @@ void writeDefaultConfig(const std::string& path) {
          "touche_soldats = F7\n"
          "touche_aleatoire = F8\n"
          "\n"
+         "# Volume du jeu (musique + bruitages)\n"
+         "touche_son_moins = F9\n"
+         "touche_son_plus = F10\n"
+         "touche_son_couper = F11\n"
+         "# Volume au demarrage, de 0 a 100\n"
+         "volume = 100\n"
+         "\n"
          "# Nombre de soldats ennemis a chaque cadeau\n"
          "nombre_soldats = 16\n"
          "\n"
@@ -257,6 +270,19 @@ void eTikTokSpawner::loadConfig() {
     gConfig.fRandomKey = parseKey(values["touche_aleatoire"],
                                   gConfig.fRandomKey);
 
+    gConfig.fVolumeDownKey = parseKey(values["touche_son_moins"],
+                                      gConfig.fVolumeDownKey);
+    gConfig.fVolumeUpKey = parseKey(values["touche_son_plus"],
+                                    gConfig.fVolumeUpKey);
+    gConfig.fMuteKey = parseKey(values["touche_son_couper"],
+                                gConfig.fMuteKey);
+    const auto v = trim(values["volume"]);
+    if(!v.empty()) {
+        try {
+            gConfig.fVolume = std::clamp(std::stoi(v), 0, 100);
+        } catch(...) {}
+    }
+
     const auto n = trim(values["nombre_soldats"]);
     if(!n.empty()) {
         try {
@@ -275,6 +301,42 @@ void eTikTokSpawner::loadConfig() {
         }
     }
     fillDefaults();
+}
+
+namespace {
+bool gMuted = false;
+bool gVolumeApplied = false;
+
+void applyVolume() {
+    const int v = gMuted ? 0 : gConfig.fVolume;
+    const int mix = v*MIX_MAX_VOLUME/100;
+    Mix_MasterVolume(mix);
+    Mix_VolumeMusic(mix);
+}
+}
+
+bool eTikTokSpawner::handleVolumeKey(const SDL_Scancode key) {
+    loadConfig();
+    if(!gVolumeApplied) {
+        gVolumeApplied = true;
+        applyVolume();
+    }
+    if(key == SDL_SCANCODE_UNKNOWN) return false;
+    if(key == gConfig.fVolumeDownKey) {
+        gMuted = false;
+        gConfig.fVolume = std::max(0, gConfig.fVolume - 10);
+    } else if(key == gConfig.fVolumeUpKey) {
+        gMuted = false;
+        gConfig.fVolume = std::min(100, gConfig.fVolume + 10);
+    } else if(key == gConfig.fMuteKey) {
+        gMuted = !gMuted;
+    } else {
+        return false;
+    }
+    applyVolume();
+    printf("[TikTok mod] Volume : %d%%%s\n", gConfig.fVolume,
+           gMuted ? " (coupe)" : "");
+    return true;
 }
 
 bool eTikTokSpawner::handleKey(const SDL_Scancode key,

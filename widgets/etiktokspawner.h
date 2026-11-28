@@ -31,6 +31,9 @@ namespace eTikTokSpawner {
                    eGameBoard& board,
                    const eCityId cid);
 
+    // Touches de volume (son du jeu) : renvoie true si gerée.
+    bool handleVolumeKey(const SDL_Scancode key);
+
     bool spawnMonster(eGameBoard& board, const eCityId cid);
     bool spawnGod(eGameBoard& board, const eCityId cid);
     bool spawnSoldiers(eGameBoard& board, const eCityId cid);

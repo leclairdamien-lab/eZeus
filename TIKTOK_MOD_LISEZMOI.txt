@@ -33,6 +33,13 @@ c) Lance le jeu une fois : le fichier "tiktok_mod.txt" est cree
    F7 = armee ennemie (16 soldats)
    F8 = surprise (monstre, dieu ou armee)
 
+   F9  = baisser le son du jeu
+   F10 = monter le son du jeu
+   F11 = couper / remettre le son
+
+Les touches marchent n'importe quand pendant la partie,
+meme si tu as clique sur un bouton juste avant.
+
 Pour les changer, ouvre tiktok_mod.txt avec le Bloc-notes, modifie
 les lignes "touche_...", enregistre, puis relance le jeu.
 Tu peux aussi :
