@@ -13,6 +13,7 @@ jobs:
       - name: Configure
         run: >
           cmake -S . -B build -A x64
+          -DCMAKE_POLICY_VERSION_MINIMUM=3.5
           -DSDL2TTF_VENDORED=ON
           -DSDL2MIXER_OPUS=OFF
           -DSDL2MIXER_MOD=OFF
