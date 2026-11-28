@@ -1,3 +1,4 @@
+#include <cmath>
 #include "eheatmap.h"
 
 #include "etilehelper.h"

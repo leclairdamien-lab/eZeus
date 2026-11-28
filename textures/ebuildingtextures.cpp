@@ -1,3 +1,4 @@
+#include <cmath>
 #include "ebuildingtextures.h"
 
 #include "offsets/SprAmbient.h"
