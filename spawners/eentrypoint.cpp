@@ -1,6 +1,7 @@
 #include "eentrypoint.h"
 
 #include "engine/egameboard.h"
+#include "einvasionhandler.h"
 #include "characters/esettler.h"
 #include "characters/actions/esettleraction.h"
 
@@ -25,7 +26,10 @@ void eEntryPoint::spawn(eTile* const tile) {
     auto& board = eEntryPoint::board();
     const auto cid = tile->cityId();
     const auto& ivs = board.invasionHandlers(cid);
-    if(!ivs.empty()) return;
+    for(const auto i : ivs) {
+        // Les armees du mod TikTok ne bloquent pas les colons.
+        if(i->fromScenarioEvent()) return;
+    }
     const auto limit = board.immigrationLimit(cid);
     if(limit != eImmigrationLimitedBy::none &&
        limit != eImmigrationLimitedBy::lackOfVacancies) {

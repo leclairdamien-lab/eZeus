@@ -84,6 +84,10 @@ public:
     bool nearestSoldier(const int fromX, const int fromY,
                         int& toX,int& toY) const;
 
+    // Mod TikTok : les armees invoquees par le mod n'ont pas d'evenement
+    // de scenario. Elles ne doivent pas bloquer l'arrivee des colons.
+    bool fromScenarioEvent() const;
+
     void setIOID(const int id) { mIOID = id; }
     int ioID() const { return mIOID; }
 private:

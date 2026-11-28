@@ -1117,3 +1117,7 @@ bool eInvasionHandler::immortalsFighting() const {
     }
     return false;
 }
+
+bool eInvasionHandler::fromScenarioEvent() const {
+    return mEvent || mConquestEvent;
+}
