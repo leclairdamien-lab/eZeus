@@ -2775,6 +2775,8 @@ add_executable(eZeus
     widgets/egamemenubase.cpp
     widgets/egamemenubase.h
     widgets/egamewidget.cpp
+    widgets/etiktokspawner.cpp
+    widgets/etiktokspawner.h
     widgets/egamewidget.h
     widgets/egamewidgetbuild.cpp
     widgets/egamewidgetevents.cpp
@@ -3347,6 +3349,15 @@ add_executable(eZeus
 target_include_directories(eZeus PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
+
+# Mod TikTok : rend <SDL2/SDL_mixer.h>, <SDL2/SDL_ttf.h> et <SDL2/SDL_image.h>
+# trouvables quand les SDL viennent de FetchContent (build Windows / CI).
+set(EZEUS_SDL_INC ${CMAKE_BINARY_DIR}/ezeus_sdl_include/SDL2)
+file(MAKE_DIRECTORY ${EZEUS_SDL_INC})
+configure_file(${sdl2_ttf_SOURCE_DIR}/SDL_ttf.h ${EZEUS_SDL_INC}/SDL_ttf.h COPYONLY)
+configure_file(${sdl2_image_SOURCE_DIR}/include/SDL_image.h ${EZEUS_SDL_INC}/SDL_image.h COPYONLY)
+configure_file(${sdl2_mixer_SOURCE_DIR}/include/SDL_mixer.h ${EZEUS_SDL_INC}/SDL_mixer.h COPYONLY)
+target_include_directories(eZeus PRIVATE ${CMAKE_BINARY_DIR}/ezeus_sdl_include)
 
 include(GNUInstallDirs)
 install(TARGETS eZeus

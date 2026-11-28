@@ -633,6 +633,7 @@ SOURCES += \
         widgets/egamemenu.cpp \
         widgets/egamemenubase.cpp \
         widgets/egamewidget.cpp \
+        widgets/etiktokspawner.cpp \
         widgets/egamewidgetbuild.cpp \
         widgets/egamewidgetevents.cpp \
         widgets/egamewidgetinfo.cpp \
@@ -729,6 +730,7 @@ SOURCES += \
         widgets/moreinfo/eworkforceallocationwidget.cpp
 
 HEADERS += \
+    widgets/etiktokspawner.h \
     audio/egodsounds.h \
     audio/eherosounds.h \
     audio/emonstersounds.h \

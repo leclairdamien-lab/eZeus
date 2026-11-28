@@ -850,8 +850,7 @@ void eInvasionHandler::incTime(const int by) {
                 }
                 forces.kill(1 - double(count)/iniCount);
             }
-            assert(mEvent);
-            mEvent->invadersWon();
+            if(mEvent) mEvent->invadersWon();
         }
     } break;
     case eInvasionStage::comeback: {

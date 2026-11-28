@@ -1,0 +1,45 @@
+name: Build eZeus TikTok mod (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -A x64
+          -DSDL2TTF_VENDORED=ON
+          -DSDL2MIXER_OPUS=OFF
+          -DSDL2MIXER_MOD=OFF
+          -DSDL2MIXER_MIDI_FLUIDSYNTH=OFF
+          -DSDL2MIXER_WAVPACK=OFF
+          -DSDL2MIXER_GME=OFF
+          -DSDL2MIXER_VORBIS=STB
+          -DSDL2IMAGE_AVIF=OFF
+          -DSDL2IMAGE_WEBP=OFF
+          -DSDL2IMAGE_JXL=OFF
+          -DSDL2IMAGE_TIF=OFF
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item build/Release/eZeus.exe out/
+          Get-ChildItem build -Recurse -Filter *.dll |
+            Where-Object { $_.FullName -match '\\Release\\' } |
+            Copy-Item -Destination out/ -Force
+          Copy-Item TIKTOK_MOD_LISEZMOI.txt out/
+          Get-ChildItem out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eZeus-TikTok-Windows
+          path: out

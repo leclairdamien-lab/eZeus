@@ -1,4 +1,5 @@
 #include "egamewidget.h"
+#include "etiktokspawner.h"
 
 #include "engine/egameboard.h"
 
@@ -1775,6 +1776,11 @@ void eGameWidget::switchPause() {
 bool eGameWidget::keyPressEvent(const eKeyPressEvent& e) {
     if(mLocked) return true;
     const auto k = e.key();
+    // Mod TikTok : monstres / dieux / soldats sur touche
+    if(!mBoard->editorMode() &&
+       eTikTokSpawner::handleKey(k, *mBoard, viewedCity())) {
+        return true;
+    }
     if(k == SDL_Scancode::SDL_SCANCODE_KP_PLUS ||
        k == SDL_Scancode::SDL_SCANCODE_RIGHTBRACKET) {
         mSpeedId = std::clamp(mSpeedId + 1, 0, sMaxSpeedId);

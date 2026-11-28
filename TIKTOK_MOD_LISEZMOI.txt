@@ -1,0 +1,66 @@
+=====================================================================
+  MOD TIKTOK LIVE pour eZeus (Le Maitre de l'Olympe : Zeus)
+=====================================================================
+
+Ce mod fait apparaitre, dans la ville que tu regardes :
+  - un MONSTRE au hasard (hydre, cyclope, minotaure, meduse...)
+  - un DIEU hostile au hasard (Zeus, Hades, Ares, Poseidon...)
+  - une ARMEE ENNEMIE (fantassins, cavaliers, archers)
+  - ou une des trois choses au hasard
+a chaque fois qu'une touche choisie est pressee. Tik360 / TikFinity
+appuie sur cette touche quand un spectateur envoie un cadeau.
+
+---------------------------------------------------------------------
+1. INSTALLATION
+---------------------------------------------------------------------
+a) Il faut eZeus (la version moderne et gratuite du jeu, qui utilise
+   les fichiers de ton jeu original Zeus + Poseidon) :
+   https://github.com/MaurycyLiebner/eZeus/releases
+   Installe-le en suivant ses instructions et verifie qu'il marche.
+
+b) Dans le dossier "Bin" d'eZeus, remplace eZeus.exe par celui du mod
+   et copie aussi tous les fichiers .dll fournis avec (ecraser).
+   (Garde une copie de l'ancien eZeus.exe au cas ou.)
+
+c) Lance le jeu une fois : le fichier "tiktok_mod.txt" est cree
+   automatiquement dans le dossier eZeus (a cote de settings.txt).
+
+---------------------------------------------------------------------
+2. TOUCHES PAR DEFAUT
+---------------------------------------------------------------------
+   F5 = monstre au hasard
+   F6 = dieu au hasard
+   F7 = armee ennemie (16 soldats)
+   F8 = surprise (monstre, dieu ou armee)
+
+Pour les changer, ouvre tiktok_mod.txt avec le Bloc-notes, modifie
+les lignes "touche_...", enregistre, puis relance le jeu.
+Tu peux aussi :
+  - changer "nombre_soldats"
+  - retirer des monstres ou des dieux des listes
+  - mettre "actif = non" pour couper le mod
+
+N'utilise pas F1-F4, P, R, les fleches, + , - ou Echap :
+le jeu s'en sert deja.
+
+---------------------------------------------------------------------
+3. RELIER A TIKTOK (Tik360 / TikFinity)
+---------------------------------------------------------------------
+a) Dans l'outil, cree une ACTION de type "appuyer sur une touche"
+   (Simulate keystroke / Keypress) avec la touche F5.
+   Fais pareil pour F6, F7, F8.
+b) Cree un EVENEMENT par cadeau : par exemple
+     Rose          -> action F7 (soldats)
+     Donut         -> action F5 (monstre)
+     Galaxie       -> action F6 (dieu)
+c) IMPORTANT : pendant le live, la fenetre du jeu doit etre la fenetre
+   active (cliquee en dernier), sinon la touche part ailleurs.
+
+---------------------------------------------------------------------
+4. A SAVOIR
+---------------------------------------------------------------------
+- Les monstres et les dieux font de vrais degats a ta ville !
+- Quand un monstre apparait, le jeu t'autorise a construire le
+  pavillon du heros qui peut le tuer.
+- Les soldats ennemis marchent sur ton palais : garde une armee.
+- Le mod ne fait rien dans l'editeur de cartes.
